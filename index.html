@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ping Pong Webcam</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #10141c; color: #fff; font-family: system-ui, sans-serif; }
+      #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+      [hidden] { display: none !important; }
+      #start { position: fixed; inset: 0; display: grid; place-content: center; gap: 16px; text-align: center; background: rgba(16, 20, 28, 0.85); padding: 16px; }
+      #start h1 { margin: 0; font-size: 2rem; }
+      #start p { margin: 0; max-width: 34rem; opacity: 0.8; line-height: 1.4; }
+      .buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+      button { font: inherit; padding: 12px 20px; border: 0; border-radius: 8px; background: #e53935; color: #fff; cursor: pointer; }
+      button.secondary { background: #2d3748; }
+      #hud { position: fixed; inset: 0; pointer-events: none; }
+      #score { position: absolute; top: 16px; left: 0; right: 0; text-align: center; font-size: 2.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+      #message { position: absolute; top: 76px; left: 0; right: 0; text-align: center; font-size: 1.1rem; opacity: 0.9; }
+      #debug { position: absolute; bottom: 8px; right: 12px; font-size: 0.75rem; opacity: 0.6; font-family: ui-monospace, monospace; }
+      #preview { position: absolute; bottom: 12px; left: 12px; width: 180px; border-radius: 8px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.25); }
+      #preview video { display: block; width: 100%; transform: scaleX(-1); }
+    </style>
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <div id="hud" hidden>
+      <div id="score">0 : 0</div>
+      <div id="message"></div>
+      <div id="preview" hidden></div>
+      <div id="debug"></div>
+    </div>
+    <div id="start">
+      <h1>Ping Pong Webcam</h1>
+      <p>Mueve la mano abierta frente a la cámara para mover la pala. Acerca la mano a la cámara para adelantarla. La bola solo se puede devolver después de que bote en tu campo.</p>
+      <div class="buttons">
+        <button id="btn-webcam">Jugar con webcam</button>
+        <button id="btn-mouse" class="secondary">Jugar con ratón</button>
+      </div>
+      <p id="status"></p>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
